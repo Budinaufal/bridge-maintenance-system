@@ -1,0 +1,132 @@
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: #f0f2f5;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-bottom: 3px solid #764ba2;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.app-header p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  gap: 15px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.left-panel {
+  flex: 0 0 320px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.center-panel {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-panel {
+  flex: 0 0 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .right-panel {
+    flex: 0 0 280px;
+  }
+
+  .left-panel {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-main {
+    flex-wrap: wrap;
+  }
+
+  .left-panel {
+    flex: 0 0 calc(50% - 7.5px);
+    min-height: 300px;
+  }
+
+  .center-panel {
+    flex: 0 0 calc(50% - 7.5px);
+    min-height: 300px;
+  }
+
+  .right-panel {
+    flex: 1;
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .left-panel,
+  .center-panel,
+  .right-panel {
+    flex: 0 0 auto;
+    min-height: 250px;
+  }
+}
